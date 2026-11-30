@@ -41,7 +41,15 @@ module.exports = async function handler(req,res){
     if(messages[messages.length-1].role!=='user')return send(res,400,{error:'The latest message must be from the visitor.'});
     const upstream=await fetch('https://ai-gateway.vercel.sh/v1/chat/completions',{method:'POST',headers:{Authorization:'Bearer '+key,'Content-Type':'application/json'},body:JSON.stringify({model:'openai/gpt-6-astra',messages:[{role:'system',content:SYSTEM_PROMPT},...messages],max_tokens:700,stream:false})});
     const result=await upstream.json().catch(()=>({}));
-    if(!upstream.ok){console.error('AI Gateway error',upstream.status);return send(res,502,{error:'The AI provider could not complete that request. Please try again shortly.'});}
+    if(!upstream.ok){
+      const gatewayError=result&&typeof result.error==='object'?result.error:{};
+      const gatewayCode=String(gatewayError.code||gatewayError.type||'unknown').slice(0,100);
+      const gatewayMessage=String(gatewayError.message||'').slice(0,300);
+      const actionUrl=typeof gatewayError.action_url==='string'?gatewayError.action_url:'';
+      console.error('AI Gateway request rejected',upstream.status,{code:gatewayCode,message:gatewayMessage,hasActionUrl:Boolean(actionUrl)});
+      if(upstream.status===403&&gatewayCode==='customer_verification_required')return send(res,503,{error:'Vercel AI Gateway requires account verification before it can serve requests.',actionUrl});
+      return send(res,502,{error:'The AI provider could not complete that request. Please try again shortly.',gatewayCode});
+    }
     const reply=result.choices&&result.choices[0]&&result.choices[0].message&&result.choices[0].message.content;
     if(typeof reply!=='string'||!reply.trim())return send(res,502,{error:'The AI provider returned an empty response. Please try again.'});
     return send(res,200,{reply:reply.trim()});
