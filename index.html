@@ -49,15 +49,35 @@
 .library-actions .btn{padding:9px 11px;font-size:9px}
 @media(max-width:700px){.library-grid{grid-template-columns:1fr}.library-filters{gap:6px}.library-filter{padding:8px 10px}}
 
+
+/* Journal, reading room and founder desk */
+.journal-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.journal-card{border:1px solid var(--line);background:#101010;padding:23px;display:flex;flex-direction:column;min-height:260px}
+.journal-card h3{font-size:21px;line-height:1.15;letter-spacing:-.05em;margin:16px 0 9px}
+.journal-card p{font-size:12px;color:#999}
+.journal-card button,.reader-close{margin-top:auto;align-self:flex-start;border:1px solid #555;background:transparent;color:#eee;padding:10px 13px;font:9px "DM Mono";letter-spacing:.08em;text-transform:uppercase}
+.reader-panel{display:none;position:fixed;inset:0;z-index:70;background:#000e;overflow:auto;padding:5vh 18px}
+.reader-panel.open{display:block}
+.reader-sheet{max-width:760px;margin:auto;background:#101010;border:1px solid #555;padding:clamp(22px,5vw,54px)}
+.reader-sheet h2{font-size:clamp(32px,6vw,56px);line-height:1.05;letter-spacing:-.06em}
+.reader-sheet p{color:#c0bdb6;font-size:15px;line-height:1.9}
+.desk-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.desk-card{border:1px solid var(--line);padding:18px;background:#101010}
+.desk-card strong{display:block;font:22px "DM Mono";margin:10px 0}
+.desk-card span{font:9px "DM Mono";color:#999;letter-spacing:.08em}
+.membership-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.membership-steps>div{border:1px solid var(--line);padding:18px;background:#101010}
+@media(max-width:700px){.journal-grid,.desk-grid,.membership-steps{grid-template-columns:1fr}}
+
 </style>
 </head>
 <body>
 <div class="topline">AN OPEN UNIVERSE OF PHILOSOPHY · TECHNOLOGY · CREATIVITY · KNOWLEDGE</div>
 <header class="header"><div class="wrap navrow">
 <a class="brand" href="#home" aria-label="ITZKEYDE home"><span class="brandmark"><span>IK</span></span><span>ITZKEYDE</span></a>
-<nav class="nav" aria-label="Main navigation"><a href="#worlds">UNIVERSE</a><a href="#philosophy">PHILOSOPHY</a><a href="#publications">BOOKS</a><a href="#technology">TECH</a><a href="#knowledge-map">MAP</a><a href="#founder">FOUNDER</a></nav>
+<nav class="nav" aria-label="Main navigation"><a href="#worlds">UNIVERSE</a><a href="#philosophy">PHILOSOPHY</a><a href="#publications">BOOKS</a><a href="#technology">TECH</a><a href="#knowledge-map">MAP</a><a href="#journal">JOURNAL</a><a href="#reading-room">READ</a><a href="#founder">FOUNDER</a></nav>
 <div class="nav-actions"><button class="iconbtn" id="searchOpen" aria-label="Search">⌕</button><a class="btn" href="#worlds">Explore <span>↗</span></a><button class="menu-btn" id="menuToggle" aria-label="Open navigation" aria-expanded="false">☰</button></div>
-<nav class="mobile-nav" id="mobileNav" aria-label="Mobile navigation"><a href="#worlds">UNIVERSE</a><a href="#philosophy">PHILOSOPHY</a><a href="#publications">BOOKS</a><a href="#technology">TECHNOLOGY</a><a href="#knowledge-map">KNOWLEDGE MAP</a><a href="#fashion">FASHION</a><a href="#intelligence">INTELLIGENCE</a><a href="#community">COMMUNITY</a><a href="#marketplace">MARKETPLACE</a><a href="#members">MY UNIVERSE</a><a href="#founder">FOUNDER</a></nav>
+<nav class="mobile-nav" id="mobileNav" aria-label="Mobile navigation"><a href="#worlds">UNIVERSE</a><a href="#philosophy">PHILOSOPHY</a><a href="#publications">BOOKS</a><a href="#technology">TECHNOLOGY</a><a href="#knowledge-map">KNOWLEDGE MAP</a><a href="#journal">JOURNAL</a><a href="#reading-room">READING ROOM</a><a href="#membership">MEMBERSHIP</a><a href="#founder-desk">FOUNDER DESK</a><a href="#fashion">FASHION</a><a href="#intelligence">INTELLIGENCE</a><a href="#community">COMMUNITY</a><a href="#marketplace">MARKETPLACE</a><a href="#members">MY UNIVERSE</a><a href="#founder">FOUNDER</a></nav>
 </div></header>
 <main id="home">
 <section class="hero"><div class="wrap"><div class="hero-grid">
@@ -89,6 +109,31 @@
 </div>
 <div class="notice" id="libraryEmpty" hidden>No library items match that search. Try another title or category.</div>
 <div class="notice">The library is now searchable and filterable. Only the linked Volume I project is currently listed as an existing publication; other shelves are clearly marked as forthcoming. No unpublished manuscript or PDF is presented as available.</div></div></section>
+
+<section class="section" id="journal"><div class="wrap">
+<div class="section-head"><div><div class="eyebrow">09 / ITZKEYDE JOURNAL</div><h2>Ideas in motion.</h2></div><p class="section-intro">An editorial home for philosophy, psychology, technology, creativity and original research. The first reading notes below are introductory editorial pieces.</p></div>
+<div class="journal-grid">
+<article class="journal-card"><div class="eyebrow">PHILOSOPHY / 01</div><h3>The question behind the self</h3><p>What do we mean when we say “I”? Begin with the distinction between experience, identity and the stories we tell about ourselves.</p><button type="button" data-reader="self">Read editorial ↗</button></article>
+<article class="journal-card"><div class="eyebrow">THOUGHT / 02</div><h3>How ideas shape perception</h3><p>Our assumptions influence what we notice, how we interpret events and which possibilities we consider.</p><button type="button" data-reader="perception">Read editorial ↗</button></article>
+<article class="journal-card"><div class="eyebrow">TECHNOLOGY / 03</div><h3>Reading the signals of change</h3><p>Emerging technology is easier to understand when individual announcements are connected to broader patterns.</p><button type="button" data-reader="signals">Read editorial ↗</button></article>
+</div><p class="notice">Journal launch edition. These are original introductory reading notes, not external news reports or peer-reviewed research. New editorial publishing will be added over time.</p>
+</div></section>
+<section class="section" id="reading-room"><div class="wrap">
+<div class="section-head"><div><div class="eyebrow">10 / READING ROOM</div><h2>Read without distraction.</h2></div><p class="section-intro">A focused reading space for short editorial pieces and links to published works. The reading interface opens on this page.</p></div>
+<div class="tile"><div class="eyebrow">FEATURED PUBLICATION</div><h3>Breaking the Self: The Construct</h3><p>Volume I of the planned seven-volume series. Open the existing publication destination to read the available edition.</p><a class="btn ghost" href="https://naeembts.netlify.app" target="_blank" rel="noopener">Open Volume I ↗</a></div>
+</div></section>
+<section class="section" id="membership"><div class="wrap">
+<div class="section-head"><div><div class="eyebrow">11 / MEMBERSHIP FOUNDATION</div><h2>Belong to the ideas.</h2></div><p class="section-intro">ITZKEYDE membership is planned as a free, optional layer around public content. No account or personal information is collected by this preview.</p></div>
+<div class="membership-steps"><div><div class="eyebrow">01 / EXPLORE</div><h3>Open access</h3><p>Browse public worlds, articles and available publications without signing in.</p></div><div><div class="eyebrow">02 / SAVE</div><h3>Your reading list</h3><p>Use the existing local save feature to keep selected items on this device.</p></div><div><div class="eyebrow">03 / CONNECT</div><h3>Future membership</h3><p>Secure accounts, email updates and member profiles will be introduced only after privacy and safety systems are ready.</p></div></div>
+<div class="notice">Because younger visitors may use ITZKEYDE, any future registration and community features require age-appropriate privacy protections, parental-consent workflows where applicable, moderation and legal review. No child-directed account registration is enabled here.</div>
+</div></section>
+<section class="section" id="founder-desk"><div class="wrap">
+<div class="section-head"><div><div class="eyebrow">12 / FOUNDER CONTROL CENTRE</div><h2>One view of the universe.</h2></div><p class="section-intro">A local project overview for the founder. This is a status dashboard, not a secured admin panel and it does not control production systems.</p></div>
+<div class="desk-grid"><div class="desk-card"><span>PUBLIC WEBSITE</span><strong>LIVE</strong><p>Main ITZKEYDE website is published.</p><a href="https://itzkeyde.vercel.app" target="_blank" rel="noopener">Open website ↗</a></div><div class="desk-card"><span>DIGITAL LIBRARY</span><strong>OPEN</strong><p>Search and category filters are available.</p><a href="#publications">Open library ↗</a></div><div class="desk-card"><span>INTELLIGENCE</span><strong>SETUP PENDING</strong><p>Direct AI provider credential still needs configuration.</p><a href="#intelligence">View assistant ↗</a></div><div class="desk-card"><span>MARKETPLACE</span><strong>PREVIEW</strong><p>Catalogue structure only; checkout is not enabled.</p><a href="#marketplace">View marketplace ↗</a></div><div class="desk-card"><span>MEMBERSHIP</span><strong>PLANNED</strong><p>No synced accounts or public profiles are active.</p><a href="#membership">View foundation ↗</a></div><div class="desk-card"><span>JOURNAL</span><strong>STARTED</strong><p>Introductory editorial notes are available.</p><a href="#journal">Open journal ↗</a></div></div>
+<div class="notice">This page is publicly accessible. Do not place private metrics, credentials, customer data or administrative controls here. A real founder console needs authentication and role-based access.</div>
+</div></section>
+<div class="reader-panel" id="readerPanel" role="dialog" aria-modal="true" aria-labelledby="readerTitle"><div class="reader-sheet"><div style="display:flex;justify-content:space-between;gap:18px;align-items:center"><span class="eyebrow">ITZKEYDE JOURNAL / READING MODE</span><button class="reader-close" id="readerClose" type="button">Close ×</button></div><h2 id="readerTitle"></h2><div id="readerBody"></div></div></div>
+
 <section class="section" id="technology"><div class="wrap"><div class="section-head"><div><div class="eyebrow">04 / TECHNOLOGY & SIGNALS</div><h2>Understand what’s next.</h2></div><p class="section-intro">A home for emerging technology, AI developments, digital innovation and future-facing ideas.</p></div><div class="split">
 <div class="tile"><div class="eyebrow">NEURAL WIRE / TECHNOLOGY VENTURE</div><h3>Signals from the future.</h3><p>NEURAL WIRE tracks AI, technology and science developments, bringing important signals and emerging ideas into focus.</p><a class="btn ghost" href="https://neural-wire.naeemkiri.workers.dev/" target="_blank" rel="noopener">Visit NEURAL WIRE ↗</a><button class="save-btn" data-save="NEURAL WIRE">＋ Save this world</button></div>
 <div class="tile"><div class="eyebrow">RESEARCH & INNOVATION</div><h3>Ideas become experiments.</h3><p>Explore the intersection of human thought, artificial intelligence, emerging tools and the systems shaping tomorrow.</p><a class="btn ghost" href="#intelligence">Explore intelligence ↗</a></div>
@@ -113,11 +158,42 @@
 <footer class="footer"><div class="wrap"><div class="footer-top"><div><a class="brand" href="#home"><span class="brandmark"><span>IK</span></span><span>ITZKEYDE</span></a><p>An independent digital ecosystem for philosophy, technology, creativity and knowledge.</p></div><div class="footer-links"><a href="#worlds">UNIVERSE</a><a href="#philosophy">PHILOSOPHY</a><a href="#publications">PUBLICATIONS</a><a href="#technology">TECHNOLOGY</a><a href="#community">COMMUNITY</a><a href="#founder">FOUNDER</a><a href="mailto:naeemmcnojia@gmail.com">CONTACT</a></div></div><div class="copyright"><span>© 2026 ITZKEYDE UNIVERSE</span><span>CREATED BY NAEEM ZULFIQAR ALI</span></div></div></footer>
 <div class="search-panel" id="searchPanel" role="dialog" aria-modal="true" aria-label="Search ITZKEYDE"><div class="searchbox"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:15px"><span class="eyebrow">SEARCH THE UNIVERSE</span><button class="iconbtn" id="searchClose" aria-label="Close search">×</button></div><input id="searchInput" type="search" placeholder="Try philosophy, books, technology…" autocomplete="off"><div class="search-results" id="searchResults"></div></div></div>
 <script>
+
+const journalArticles={
+ self:['The question behind the self',[
+ 'The word “self” can refer to several things: the living body, the stream of experience, a remembered biography, a social identity or the inner narrator that says “I”. These are related, but they are not identical.',
+ 'A useful first step is to notice the difference between having an experience and the interpretation attached to it. A thought may appear in awareness without defining the whole person who notices it.',
+ 'Breaking the Self begins as an invitation to examine these layers carefully. It does not require rejecting identity; it asks us to investigate how identity is formed, maintained and revised.'
+ ]],
+ perception:['How ideas shape perception',[
+ 'Perception is not a passive recording of the world. Attention selects, memory supplies context and expectations influence interpretation.',
+ 'This does not mean that every interpretation is equally accurate. It means that careful thinking includes checking the assumptions that quietly shape what seems obvious.',
+ 'A practical question to carry forward is: what am I observing, and what am I adding to the observation?'
+ ]],
+ signals:['Reading the signals of change',[
+ 'A single technology announcement rarely explains the direction of an industry. Stronger understanding comes from comparing repeated developments, adoption patterns, constraints and independent evidence.',
+ 'Useful signals include measurable capability improvements, changes in cost, new infrastructure, regulation, user behaviour and the problems that remain unsolved.',
+ 'A signal is not a prediction. It is a reason to investigate a possibility while remaining open to being wrong.'
+ ]]
+};
+const readerPanel=document.getElementById('readerPanel');
+document.querySelectorAll('[data-reader]').forEach(button=>button.addEventListener('click',()=>{
+ const article=journalArticles[button.dataset.reader];if(!article)return;
+ document.getElementById('readerTitle').textContent=article[0];
+ const body=document.getElementById('readerBody');body.replaceChildren();
+ article[1].forEach(copy=>{const p=document.createElement('p');p.textContent=copy;body.append(p)});
+ readerPanel.classList.add('open');document.body.style.overflow='hidden';
+}));
+function closeReader(){readerPanel.classList.remove('open');document.body.style.overflow=''}
+document.getElementById('readerClose').addEventListener('click',closeReader);
+readerPanel.addEventListener('click',event=>{if(event.target===readerPanel)closeReader()});
+document.addEventListener('keydown',event=>{if(event.key==='Escape')closeReader()});
+
 const menu=document.getElementById('mobileNav'),toggle=document.getElementById('menuToggle');
 toggle.addEventListener('click',()=>{const open=menu.classList.toggle('open');toggle.setAttribute('aria-expanded',String(open));toggle.textContent=open?'×':'☰'});
 menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{menu.classList.remove('open');toggle.setAttribute('aria-expanded','false');toggle.textContent='☰'}));
 const panel=document.getElementById('searchPanel'),input=document.getElementById('searchInput'),results=document.getElementById('searchResults');
-const entries=[['Universe overview','#worlds','Explore the six connected worlds'],['Breaking the Self philosophy','#philosophy','The philosophical foundation'],['Digital Library','#publications','Search books, essays, research and digital works'],['NEURAL WIRE technology','#technology','AI, science and emerging technology'],['ITZKEYDE fashion','#fashion','Clothing, footwear and design'],['Knowledge explorer','#intelligence','Interactive intelligence experience'],['Knowledge map','#knowledge-map','Connected disciplines and ideas'],['Marketplace','#marketplace','Fashion, footwear and publications'],['My Universe','#members','Local saved reading space'],['Community and membership','#community','Free membership and safety'],['Founder Naeem Zulfiqar Ali','#founder','Author and creator of ITZKEYDE']];
+const entries=[['Universe overview','#worlds','Explore the six connected worlds'],['Breaking the Self philosophy','#philosophy','The philosophical foundation'],['Digital Library','#publications','Search books, essays, research and digital works'],['NEURAL WIRE technology','#technology','AI, science and emerging technology'],['ITZKEYDE fashion','#fashion','Clothing, footwear and design'],['Knowledge explorer','#intelligence','Interactive intelligence experience'],['Knowledge map','#knowledge-map','Connected disciplines and ideas'],['ITZKEYDE Journal','#journal','Editorial notes and ideas'],['Reading room','#reading-room','Focused reading experience'],['Membership','#membership','Free membership foundation'],['Founder control centre','#founder-desk','Project status overview'],['Marketplace','#marketplace','Fashion, footwear and publications'],['My Universe','#members','Local saved reading space'],['Community and membership','#community','Free membership and safety'],['Founder Naeem Zulfiqar Ali','#founder','Author and creator of ITZKEYDE']];
 function renderSearch(q=''){const matches=entries.filter(e=>(e[0]+' '+e[2]).toLowerCase().includes(q.toLowerCase()));results.innerHTML=matches.length?matches.map(e=>'<a href="'+e[1]+'"><strong>'+e[0]+'</strong><br><span style="color:#888">'+e[2]+'</span></a>').join(''):'<p style="color:#888;font-size:12px">No matching section. Try another word.</p>';results.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>panel.classList.remove('open')))}
 document.getElementById('searchOpen').addEventListener('click',()=>{panel.classList.add('open');renderSearch();input.value='';input.focus()});
 document.getElementById('searchClose').addEventListener('click',()=>panel.classList.remove('open'));
