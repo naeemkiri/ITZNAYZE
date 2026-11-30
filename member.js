@@ -65,9 +65,11 @@ function say(message) { status.textContent = message; }
 function localSaves() { try { return JSON.parse(localStorage.getItem(localKey) || "[]"); } catch { return []; } }
 function itemKey(title) { return "saved:" + title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 100); }
 async function token() {
-  const result = await auth.token();
-  if (result?.error || !result?.data?.token) throw new Error("Could not verify your sign-in session. Please sign in again.");
-  return result.data.token;
+  const result = await auth.getSession();
+  if (result?.error) throw new Error(result.error.message || "Could not verify your sign-in session. Please sign in again.");
+  const jwt = result?.data?.session?.token;
+  if (!jwt) throw new Error("Your session token is unavailable. Please sign in again.");
+  return jwt;
 }
 async function api(action, payload = {}, method = "POST") {
   const jwt = await token();
