@@ -54,8 +54,13 @@ style.textContent = `
 `;
 document.head.append(style);
 
+const MEMBER_ACCESS_ENABLED = false;
 const signInForm = controls.querySelector("#memberSignIn");
 const signInButton = controls.querySelector("#memberSignInButton");
+const accessNotice = document.createElement("div");
+accessNotice.className = "notice";
+accessNotice.textContent = "Member account access is temporarily closed while production email verification and account recovery are finalized. Your local reading list remains available on this device.";
+signInForm.insertAdjacentElement("afterend", accessNotice);
 const signedIn = controls.querySelector("#memberSignedIn");
 const emailLabel = controls.querySelector("#memberEmail");
 const localKey = "itzkeyde-local-saves-v1";
@@ -84,7 +89,8 @@ async function api(action, payload = {}, method = "POST") {
 }
 function setSignedIn(user) {
   currentUser = user;
-  signInForm.hidden = !!user;
+  signInForm.hidden = !MEMBER_ACCESS_ENABLED || !!user;
+  accessNotice.hidden = MEMBER_ACCESS_ENABLED || !!user;
   signedIn.hidden = !user;
   emailLabel.textContent = user?.email || "Signed in";
   if (user) say("Signed in. Your private member space is ready.");
