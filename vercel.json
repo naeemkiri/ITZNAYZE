@@ -25,5 +25,19 @@
         }
       ]
     }
+  ],
+  "rewrites": [
+    {
+      "source": "/neural-wire",
+      "destination": "/neural-wire.html"
+    },
+    {
+      "source": "/nzkicks",
+      "destination": "/nzkicks.html"
+    },
+    {
+      "source": "/founder",
+      "destination": "/founder.html"
+    }
   ]
 }
