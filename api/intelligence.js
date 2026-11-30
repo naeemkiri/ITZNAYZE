@@ -18,9 +18,9 @@ function send(res,status,payload){res.statusCode=status;res.setHeader('Content-T
 module.exports = async function handler(req,res){
   res.setHeader('X-Content-Type-Options','nosniff');
   if(req.method!=='POST'){res.setHeader('Allow','POST');return send(res,405,{error:'Method not allowed.'});}
-  // Prefer Vercel's deployment-scoped OIDC identity; retain the stored Gateway key as a fallback.
-  const key=process.env.VERCEL_OIDC_TOKEN||process.env.AI_GATEWAY_API_KEY;
-  if(!key)return send(res,503,{error:'ITZKEYDE Intelligence is not connected to its AI provider yet. Please try again later.'});
+  // Direct OpenAI API connection; the secret is stored only in Vercel server-side environment variables.
+  const key=process.env.OPENAI_API_KEY;
+  if(!key)return send(res,503,{error:'ITZKEYDE Intelligence is being connected. Please try again later.'});
   const ip=(req.headers['x-forwarded-for']||'unknown').split(',')[0].trim();
   const now=Date.now();const record=recentRequests.get(ip)||{count:0,start:now};
   if(now-record.start>60000){record.count=0;record.start=now;}
@@ -39,16 +39,15 @@ module.exports = async function handler(req,res){
       messages.push({role:item.role,content});
     }
     if(messages[messages.length-1].role!=='user')return send(res,400,{error:'The latest message must be from the visitor.'});
-    const upstream=await fetch('https://ai-gateway.vercel.sh/v1/chat/completions',{method:'POST',headers:{Authorization:'Bearer '+key,'Content-Type':'application/json'},body:JSON.stringify({model:'openai/gpt-6-astra',messages:[{role:'system',content:SYSTEM_PROMPT},...messages],max_tokens:700,stream:false})});
+    const upstream=await fetch('https://api.openai.com/v1/chat/completions',{method:'POST',headers:{Authorization:'Bearer '+key,'Content-Type':'application/json'},body:JSON.stringify({model:process.env.OPENAI_MODEL||'gpt-6.2-astra',messages:[{role:'system',content:SYSTEM_PROMPT},...messages],max_completion_tokens:900,stream:false})});
     const result=await upstream.json().catch(()=>({}));
     if(!upstream.ok){
-      const gatewayError=result&&typeof result.error==='object'?result.error:{};
-      const gatewayCode=String(gatewayError.code||gatewayError.type||'unknown').slice(0,100);
-      const gatewayMessage=String(gatewayError.message||'').slice(0,300);
-      const actionUrl=typeof gatewayError.action_url==='string'?gatewayError.action_url:'';
-      console.error('AI Gateway request rejected',upstream.status,{code:gatewayCode,message:gatewayMessage,hasActionUrl:Boolean(actionUrl)});
-      if(upstream.status===403&&gatewayCode==='customer_verification_required')return send(res,503,{error:'Vercel AI Gateway requires account verification before it can serve requests.',actionUrl});
-      return send(res,502,{error:'The AI provider could not complete that request. Please try again shortly.',gatewayCode});
+      const providerError=result&&typeof result.error==='object'?result.error:{};
+      const providerCode=String(providerError.code||providerError.type||'unknown').slice(0,100);
+      console.error('OpenAI request rejected',upstream.status,{code:providerCode});
+      if(upstream.status===401||upstream.status===403)return send(res,503,{error:'The AI connection needs a valid OpenAI API key. Please check the secure server configuration.'});
+      if(upstream.status===429)return send(res,503,{error:'The AI service is temporarily rate-limited or out of API credits. Please try again later.'});
+      return send(res,502,{error:'The AI provider could not complete that request. Please try again shortly.'});
     }
     const reply=result.choices&&result.choices[0]&&result.choices[0].message&&result.choices[0].message.content;
     if(typeof reply!=='string'||!reply.trim())return send(res,502,{error:'The AI provider returned an empty response. Please try again.'});
