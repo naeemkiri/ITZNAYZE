@@ -1,0 +1,13 @@
+{
+  "name": "itzkeyde-universe",
+  "private": true,
+  "version": "1.0.0",
+  "description": "ITZKEYDE Universe serverless member API",
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@neondatabase/serverless": "^1.0.2",
+    "jose": "^6.1.0"
+  }
+}
