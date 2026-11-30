@@ -33,6 +33,22 @@
 .resource-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.resource{border:1px solid var(--line);background:#101010;padding:22px;min-height:190px;display:flex;flex-direction:column;justify-content:space-between}.resource h3{font-size:19px;margin:12px 0 6px}.resource p{font-size:11px;color:#999}.save-btn{border:1px solid #555;background:transparent;color:#ddd;padding:9px 12px;font:9px "DM Mono";letter-spacing:.08em;text-transform:uppercase;align-self:flex-start}.save-btn.saved{background:#e8e4db;color:#111;border-color:#e8e4db}
 .member-panel{border:1px solid var(--line);background:#101010;padding:26px}.member-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:22px 0}.member-stat{border:1px solid #303030;padding:16px}.member-stat strong{display:block;font:24px "DM Mono"}.member-stat span{font:9px "DM Mono";color:#999;text-transform:uppercase;letter-spacing:.08em}
 @media(max-width:700px){.map-grid{grid-template-columns:1fr}.map-canvas{min-height:320px}.resource-grid{grid-template-columns:1fr}.member-stats{grid-template-columns:1fr 1fr}.map-detail{min-height:240px}}
+
+/* Searchable digital library */
+.library-tools{display:grid;gap:14px;margin:0 0 18px}
+.library-search{display:flex;align-items:center;border:1px solid #444;background:#0b0b0b;padding:0 14px}
+.library-search input{width:100%;min-width:0;background:transparent;border:0;outline:0;color:#eee;padding:15px 0;font:12px Manrope,Arial,sans-serif}
+.library-search span{font:22px "DM Mono";color:#888}
+.library-filters{display:flex;gap:8px;flex-wrap:wrap}
+.library-filter{border:1px solid #3a3a3a;background:transparent;color:#aaa;padding:9px 13px;font:9px "DM Mono";letter-spacing:.08em}
+.library-filter.active,.library-filter:hover{background:#e8e4db;color:#111;border-color:#e8e4db}
+.library-count{font:9px "DM Mono";letter-spacing:.1em;color:#777}
+.library-grid{grid-template-columns:repeat(2,1fr)}
+.library-item{min-height:215px}
+.library-actions{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+.library-actions .btn{padding:9px 11px;font-size:9px}
+@media(max-width:700px){.library-grid{grid-template-columns:1fr}.library-filters{gap:6px}.library-filter{padding:8px 10px}}
+
 </style>
 </head>
 <body>
@@ -59,13 +75,20 @@
 </div></div></section>
 <section class="section" id="philosophy"><div class="wrap feature"><div class="feature-panel"><div class="orbit"><b>ITZKEYDE</b></div></div><div class="feature-copy"><div class="eyebrow">02 / THE PHILOSOPHICAL CORE</div><h2>Break the pattern.<br>Question the self.</h2><p>Breaking the Self is the philosophical foundation of ITZKEYDE: an exploration of how identity, thought and perception are constructed — and what becomes possible when we examine them.</p><p>Explore the framework, research and developing seven-volume series by Naeem Zulfiqar Ali.</p><a class="btn ghost" href="https://naeembts.netlify.app" target="_blank" rel="noopener">Explore Breaking the Self ↗</a></div></div></section>
 <section class="section" id="publications"><div class="wrap"><div class="section-head"><div><div class="eyebrow">03 / THE LIBRARY</div><h2>Ideas in print.</h2></div><p class="section-intro">A growing collection of philosophical writing, research and publications from the ITZKEYDE universe. Save a title to your local reading space.</p></div>
-<div class="feature"><div class="book-card"><div class="book-cover"><small>ITZKEYDE / BREAKING THE SELF</small><strong>THE<br>CONSTRUCT</strong><small>VOLUME I · NAEEM ZULFIQAR ALI</small></div><div class="book-meta"><div class="tag">VOLUME I</div><h3>Breaking the Self: The Construct</h3><p>The opening volume of a seven-part philosophical series.</p><a class="btn ghost" href="https://naeembts.netlify.app" target="_blank" rel="noopener">Explore the book project ↗</a><button class="save-btn" data-save="Breaking the Self: The Construct">＋ Save to my library</button></div></div>
-<div><div class="eyebrow">THE SEVEN-VOLUME PROJECT</div><div class="list">
-<div class="list-item"><span class="index">01</span><div><h3>The Construct</h3><p>Volume I · First in the series</p></div><span class="status">VOLUME I</span></div>
-<div class="list-item"><span class="index">02</span><div><h3>Volume II</h3><p>Further exploration of the framework</p></div><span class="status">IN DEVELOPMENT</span></div>
-<div class="list-item"><span class="index">03</span><div><h3>Volume III</h3><p>Part of the seven-volume journey</p></div><span class="status">PLANNED</span></div>
-<div class="list-item"><span class="index">04—07</span><div><h3>Volumes IV–VII</h3><p>The continuing series</p></div><span class="status">PLANNED</span></div>
-</div><div class="notice">Publication links and availability will be updated as each edition is released. This library will grow with the project.</div></div></div></div></section>
+<div class="library-tools">
+<div class="library-search"><label class="sr-only" for="librarySearch">Search the digital library</label><input id="librarySearch" type="search" placeholder="Search books, essays, research and topics…" autocomplete="off"><span>⌕</span></div>
+<div class="library-filters" role="group" aria-label="Filter library"><button class="library-filter active" data-library-filter="all" aria-pressed="true">ALL</button><button class="library-filter" data-library-filter="books" aria-pressed="false">BOOKS</button><button class="library-filter" data-library-filter="essays" aria-pressed="false">ESSAYS</button><button class="library-filter" data-library-filter="research" aria-pressed="false">RESEARCH</button><button class="library-filter" data-library-filter="digital" aria-pressed="false">DIGITAL WORKS</button></div>
+<div class="library-count" id="libraryCount" aria-live="polite">4 COLLECTIONS / 1 PUBLICATION LISTED</div>
+</div>
+<div class="resource-grid library-grid" id="libraryGrid">
+<article class="resource library-item" data-category="books" data-search="breaking the self the construct volume one philosophy identity thought naeem zulfiqar ali"><div><div class="eyebrow">BOOKS / VOLUME I</div><h3>Breaking the Self: The Construct</h3><p>The opening volume of Naeem Zulfiqar Ali’s planned seven-volume philosophical series.</p></div><div class="library-actions"><a class="btn ghost" href="https://naeembts.netlify.app" target="_blank" rel="noopener">BOOK PROJECT ↗</a><button class="save-btn" data-save="Breaking the Self: The Construct">＋ Save</button></div></article>
+<article class="resource library-item" data-category="books" data-search="breaking the self volume two series book"><div><div class="eyebrow">BOOKS / VOLUME II</div><h3>Breaking the Self — Volume II</h3><p>The next volume in the series. Publication details will be added when confirmed.</p></div><span class="tag">IN DEVELOPMENT</span></article>
+<article class="resource library-item" data-category="essays" data-search="essays philosophy thought identity perception writing"><div><div class="eyebrow">ESSAYS / COLLECTION</div><h3>Philosophical Essays</h3><p>A dedicated home for essays and long-form reflections as they are published.</p></div><span class="tag">COLLECTION OPENING SOON</span></article>
+<article class="resource library-item" data-category="research" data-search="research papers studies psychology science knowledge"><div><div class="eyebrow">RESEARCH / COLLECTION</div><h3>Research & Studies</h3><p>Research papers and study resources will be catalogued here with source details.</p></div><span class="tag">COLLECTION OPENING SOON</span></article>
+<article class="resource library-item" data-category="digital" data-search="pdf downloads digital works guides resources"><div><div class="eyebrow">DIGITAL WORKS / PDF</div><h3>Digital Editions & PDFs</h3><p>A future shelf for verified downloadable editions, guides and digital publications.</p></div><span class="tag">NO DOWNLOADS PUBLISHED YET</span></article>
+</div>
+<div class="notice" id="libraryEmpty" hidden>No library items match that search. Try another title or category.</div>
+<div class="notice">The library is now searchable and filterable. Only the linked Volume I project is currently listed as an existing publication; other shelves are clearly marked as forthcoming. No unpublished manuscript or PDF is presented as available.</div></div></section>
 <section class="section" id="technology"><div class="wrap"><div class="section-head"><div><div class="eyebrow">04 / TECHNOLOGY & SIGNALS</div><h2>Understand what’s next.</h2></div><p class="section-intro">A home for emerging technology, AI developments, digital innovation and future-facing ideas.</p></div><div class="split">
 <div class="tile"><div class="eyebrow">NEURAL WIRE / TECHNOLOGY VENTURE</div><h3>Signals from the future.</h3><p>NEURAL WIRE tracks AI, technology and science developments, bringing important signals and emerging ideas into focus.</p><a class="btn ghost" href="https://neural-wire.naeemkiri.workers.dev/" target="_blank" rel="noopener">Visit NEURAL WIRE ↗</a><button class="save-btn" data-save="NEURAL WIRE">＋ Save this world</button></div>
 <div class="tile"><div class="eyebrow">RESEARCH & INNOVATION</div><h3>Ideas become experiments.</h3><p>Explore the intersection of human thought, artificial intelligence, emerging tools and the systems shaping tomorrow.</p><a class="btn ghost" href="#intelligence">Explore intelligence ↗</a></div>
@@ -94,7 +117,7 @@ const menu=document.getElementById('mobileNav'),toggle=document.getElementById('
 toggle.addEventListener('click',()=>{const open=menu.classList.toggle('open');toggle.setAttribute('aria-expanded',String(open));toggle.textContent=open?'×':'☰'});
 menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{menu.classList.remove('open');toggle.setAttribute('aria-expanded','false');toggle.textContent='☰'}));
 const panel=document.getElementById('searchPanel'),input=document.getElementById('searchInput'),results=document.getElementById('searchResults');
-const entries=[['Universe overview','#worlds','Explore the six connected worlds'],['Breaking the Self philosophy','#philosophy','The philosophical foundation'],['Books and digital library','#publications','Seven-volume publication project'],['NEURAL WIRE technology','#technology','AI, science and emerging technology'],['ITZKEYDE fashion','#fashion','Clothing, footwear and design'],['Knowledge explorer','#intelligence','Interactive intelligence experience'],['Knowledge map','#knowledge-map','Connected disciplines and ideas'],['Marketplace','#marketplace','Fashion, footwear and publications'],['My Universe','#members','Local saved reading space'],['Community and membership','#community','Free membership and safety'],['Founder Naeem Zulfiqar Ali','#founder','Author and creator of ITZKEYDE']];
+const entries=[['Universe overview','#worlds','Explore the six connected worlds'],['Breaking the Self philosophy','#philosophy','The philosophical foundation'],['Digital Library','#publications','Search books, essays, research and digital works'],['NEURAL WIRE technology','#technology','AI, science and emerging technology'],['ITZKEYDE fashion','#fashion','Clothing, footwear and design'],['Knowledge explorer','#intelligence','Interactive intelligence experience'],['Knowledge map','#knowledge-map','Connected disciplines and ideas'],['Marketplace','#marketplace','Fashion, footwear and publications'],['My Universe','#members','Local saved reading space'],['Community and membership','#community','Free membership and safety'],['Founder Naeem Zulfiqar Ali','#founder','Author and creator of ITZKEYDE']];
 function renderSearch(q=''){const matches=entries.filter(e=>(e[0]+' '+e[2]).toLowerCase().includes(q.toLowerCase()));results.innerHTML=matches.length?matches.map(e=>'<a href="'+e[1]+'"><strong>'+e[0]+'</strong><br><span style="color:#888">'+e[2]+'</span></a>').join(''):'<p style="color:#888;font-size:12px">No matching section. Try another word.</p>';results.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>panel.classList.remove('open')))}
 document.getElementById('searchOpen').addEventListener('click',()=>{panel.classList.add('open');renderSearch();input.value='';input.focus()});
 document.getElementById('searchClose').addEventListener('click',()=>panel.classList.remove('open'));
@@ -115,6 +138,30 @@ const mapInfo={
  publishing:['PUBLISHING','Give ideas a lasting form.','Discover books, essays and the developing ITZKEYDE publication library.','#publications']
 };
 document.querySelectorAll('[data-map]').forEach(b=>b.addEventListener('click',()=>{const d=mapInfo[b.dataset.map];document.getElementById('mapCategory').textContent=d[0];document.getElementById('mapTitle').textContent=d[1];document.getElementById('mapDescription').textContent=d[2];document.getElementById('mapLink').href=d[3];}));
+
+const librarySearch=document.getElementById('librarySearch');
+const libraryItems=[...document.querySelectorAll('.library-item')];
+const libraryFilters=[...document.querySelectorAll('[data-library-filter]')];
+let activeLibraryFilter='all';
+function filterLibrary(){
+ const q=(librarySearch.value||'').trim().toLowerCase();let shown=0;
+ libraryItems.forEach(card=>{
+  const category=card.dataset.category;
+  const matchesCategory=activeLibraryFilter==='all'||category===activeLibraryFilter;
+  const matchesQuery=!q||(card.dataset.search+' '+card.textContent).toLowerCase().includes(q);
+  const visible=matchesCategory&&matchesQuery;card.hidden=!visible;if(visible)shown++;
+ });
+ document.getElementById('libraryCount').textContent=shown+' ITEMS SHOWN / '+libraryItems.length+' CATALOGUE ENTRIES';
+ document.getElementById('libraryEmpty').hidden=shown!==0;
+}
+librarySearch.addEventListener('input',filterLibrary);
+libraryFilters.forEach(button=>button.addEventListener('click',()=>{
+ activeLibraryFilter=button.dataset.libraryFilter;
+ libraryFilters.forEach(item=>{const active=item===button;item.classList.toggle('active',active);item.setAttribute('aria-pressed',String(active));});
+ filterLibrary();
+}));
+filterLibrary();
+
 const SAVE_KEY='itzkeyde-local-saves-v1';
 function readSaves(){try{return JSON.parse(localStorage.getItem(SAVE_KEY)||'[]')}catch{return []}}
 function renderSaves(){const items=readSaves();document.getElementById('savedCount').textContent=items.length;const host=document.getElementById('savedItems');host.replaceChildren();if(!items.length){const p=document.createElement('p');p.textContent='Nothing saved yet. Add items from the library.';p.style.cssText='font-size:11px;color:#888';host.append(p);return;}items.forEach(name=>{const row=document.createElement('div');row.style.cssText='display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid #292929;padding:10px 0;font-size:12px';const label=document.createElement('span');label.textContent=name;const remove=document.createElement('button');remove.className='save-btn';remove.textContent='REMOVE';remove.addEventListener('click',()=>{localStorage.setItem(SAVE_KEY,JSON.stringify(readSaves().filter(x=>x!==name)));renderSaves();syncSaveButtons()});row.append(label,remove);host.append(row);});}
