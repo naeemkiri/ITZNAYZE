@@ -18,8 +18,9 @@ function send(res,status,payload){res.statusCode=status;res.setHeader('Content-T
 module.exports = async function handler(req,res){
   res.setHeader('X-Content-Type-Options','nosniff');
   if(req.method!=='POST'){res.setHeader('Allow','POST');return send(res,405,{error:'Method not allowed.'});}
-  const key=process.env.AI_GATEWAY_API_KEY;
-  if(!key)return send(res,503,{error:'ITZKEYDE Intelligence is prepared, but its AI provider connection has not been activated yet. Add AI_GATEWAY_API_KEY in the Vercel project settings to enable live answers.'});
+  // Prefer Vercel's deployment-scoped OIDC identity; retain the stored Gateway key as a fallback.
+  const key=process.env.VERCEL_OIDC_TOKEN||process.env.AI_GATEWAY_API_KEY;
+  if(!key)return send(res,503,{error:'ITZKEYDE Intelligence is not connected to its AI provider yet. Please try again later.'});
   const ip=(req.headers['x-forwarded-for']||'unknown').split(',')[0].trim();
   const now=Date.now();const record=recentRequests.get(ip)||{count:0,start:now};
   if(now-record.start>60000){record.count=0;record.start=now;}
