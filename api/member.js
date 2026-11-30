@@ -22,7 +22,12 @@ async function authenticate(req) {
   if (!match) return null;
   const { createRemoteJWKSet, jwtVerify } = await import("jose");
   if (!jwks) jwks = createRemoteJWKSet(new URL(process.env.NEON_AUTH_JWKS_URL));
-  const { payload } = await jwtVerify(match[1], jwks);
+  const authOrigin = new URL(process.env.NEON_AUTH_BASE_URL).origin;
+  const { payload } = await jwtVerify(match[1], jwks, {
+    algorithms: ["EdDSA"],
+    issuer: authOrigin,
+    audience: authOrigin
+  });
   if (typeof payload.sub !== "string" || !/^[0-9a-f-]{36}$/i.test(payload.sub)) return null;
   return payload.sub;
 }
