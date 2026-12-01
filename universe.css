@@ -87,3 +87,29 @@ input:focus,textarea:focus,button:focus-visible,a:focus-visible{outline:2px soli
 .member-form button{justify-self:start}
 .member-status{min-height:18px;color:var(--accent);font:10px "DM Mono";margin:14px 0 0}
 /* Homepage-first AI experience */.ai-home{padding:76px 0 88px;background:linear-gradient(180deg,#11141b,#090b0f)}.ai-shell{display:grid;grid-template-columns:.82fr 1.18fr;gap:48px;align-items:center}.ai-intro h2{font-size:clamp(42px,6vw,68px);letter-spacing:-.075em;line-height:1;margin:18px 0}.ai-intro p{max-width:410px;color:#a6a7ad;font-size:13px}.ai-quick{display:flex;gap:8px;flex-wrap:wrap;margin-top:25px}.ai-quick button{border:1px solid #414753;background:transparent;color:#d6d3cc;padding:9px 11px;font:9px "DM Mono";letter-spacing:.04em}.ai-quick button:hover{border-color:var(--accent);color:var(--accent)}.ai-chat{border:1px solid #414753;background:#0b0d12;padding:22px;box-shadow:0 24px 70px #0005}.ai-chat-top{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #303540;padding-bottom:15px;font:10px "DM Mono";letter-spacing:.12em}.ai-chat-top i{display:inline-block;width:7px;height:7px;border-radius:50%;background:#b6c6a0;margin-right:9px;box-shadow:0 0 12px #b6c6a077}.ai-chat-top small{color:#888;font-size:9px}.ai-chat .chat-log{min-height:154px;max-height:300px}.ai-chat .chat-form textarea{min-height:58px}.ai-chat .chat-status{line-height:1.6}@media(max-width:800px){.ai-shell{grid-template-columns:1fr;gap:25px}.ai-home{padding:60px 0}.ai-intro p{max-width:600px}}
+
+
+/* Minimal monochrome theme across the ITZKEYDE Universe */
+:root{--bg:#090909;--panel:#111111;--panel2:#151515;--text:#f3f1ec;--muted:#a09d96;--line:#292929;--accent:#d5d0c6;--max:1120px;color-scheme:dark}
+html,body{background:#090909!important;color:#f3f1ec!important}
+body{font-family:Manrope,Arial,sans-serif;line-height:1.6}
+a{transition:none!important}
+.topline,.header,.footer,.mobile-nav{background:#090909!important;border-color:#292929!important;backdrop-filter:none!important}
+.hero,.section{background:#090909!important;border-color:#292929!important}
+.hero:before,.hero:after,.orbit,.orbit:before,.orbit:after,.map-canvas:before,.feature-panel:after{display:none!important;box-shadow:none!important}
+.brandmark{background:transparent!important;border:1px solid #d5d0c6!important;border-radius:0!important;color:#d5d0c6!important;box-shadow:none!important}
+.nav a,.footer-links a,.topline,.eyebrow,.tag,.index,.mono{color:#a09d96}
+.nav a:hover,.nav a.active,.footer-links a:hover,.tag,.world .tag{color:#d5d0c6!important}
+.btn{background:#d5d0c6!important;border:1px solid #d5d0c6!important;color:#111!important;border-radius:0!important;box-shadow:none!important;transform:none!important}
+.btn.ghost{background:transparent!important;border-color:#555!important;color:#f3f1ec!important}
+.iconbtn,.menu-btn{background:#111!important;border-color:#444!important;border-radius:0!important;box-shadow:none!important}
+.world,.book-card,.tile,.resource,.journal-card,.map-detail,.member-panel,.desk-card,.membership-steps>div,.reader-sheet,.feature-panel,.map-canvas,.portrait,.notice,.searchbox,.ai-chat,.member-stat{background:#101010!important;border:1px solid #292929!important;border-radius:0!important;box-shadow:none!important}
+.world:hover,.resource:hover,.card:hover{border-color:#666!important;transform:none!important;box-shadow:none!important}
+.hero h1 em,.hero-side .big,.hero-side .big em,.founder .roles,.portrait-mark,.eyebrow:before{color:#d5d0c6!important;border-color:#d5d0c6!important}
+.list,.list-item,.copyright{border-color:#292929!important}
+.library-filter,.save-btn,.journal-card button,.reader-close{background:transparent!important;border:1px solid #444!important;color:#d5d0c6!important;border-radius:0!important;box-shadow:none!important}
+.library-filter.active,.library-filter:hover,.save-btn.saved{background:#d5d0c6!important;color:#111!important;border-color:#d5d0c6!important}
+.chat-message,.chat-message.user{background:#111!important;border-color:#292929!important}
+input,textarea,select{border-color:#444!important;border-radius:0!important;box-shadow:none!important}
+input:focus,textarea:focus,button:focus-visible,a:focus-visible{outline:1px solid #d5d0c6!important;outline-offset:2px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
