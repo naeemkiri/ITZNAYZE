@@ -25,14 +25,14 @@ const SITE_PAGES = [
   ['NZKICKS','https://itzkeyde.vercel.app/nzkicks']
 ];
 function htmlToText(html){
-  return html.replace(/<script[\\s\\S]*?<\\/script>/gi,' ')
-    .replace(/<style[\\s\\S]*?<\\/style>/gi,' ')
-    .replace(/<(?:nav|footer)[^>]*>[\\s\\S]*?<\\/(?:nav|footer)>/gi,' ')
-    .replace(/<(?:br|\\/p|\\/h[1-6]|\\/section|\\/article|\\/li)>/gi,'\\n')
+  return html.replace(/<script[\s\S]*?<\/script>/gi,' ')
+    .replace(/<style[\s\S]*?<\/style>/gi,' ')
+    .replace(/<(?:nav|footer)[^>]*>[\s\S]*?<\/(?:nav|footer)>/gi,' ')
+    .replace(/<(?:br|\/p|\/h[1-6]|\/section|\/article|\/li)>/gi,'\n')
     .replace(/<[^>]+>/g,' ')
     .replace(/&nbsp;/g,' ').replace(/&amp;/g,'&').replace(/&quot;/g,'"').replace(/&#39;|&apos;/g,"'")
     .replace(/&lt;/g,'<').replace(/&gt;/g,'>')
-    .replace(/[ \\t]+/g,' ').replace(/\\n\\s*\\n+/g,'\\n').trim();
+    .replace(/[ \t]+/g,' ').replace(/\n\s*\n+/g,'\n').trim();
 }
 async function getSiteKnowledge(){
   if(siteKnowledgeCache.text && Date.now()-siteKnowledgeCache.at<300000) return siteKnowledgeCache.text;
@@ -41,10 +41,10 @@ async function getSiteKnowledge(){
       const response=await fetch(url,{headers:{'User-Agent':'ITZKEYDE-AI-SiteKnowledge/1.0'},signal:AbortSignal.timeout(4500)});
       if(!response.ok) return label+': temporarily unavailable (HTTP '+response.status+').';
       const html=await response.text();
-      return label+':\\n'+htmlToText(html).slice(0,9000);
+      return label+':\n'+htmlToText(html).slice(0,9000);
     }catch(error){return label+': temporarily unavailable.';}
   }));
-  const knowledge=pages.join('\\n\\n---\\n\\n').slice(0,30000);
+  const knowledge=pages.join('\n\n---\n\n').slice(0,30000);
   siteKnowledgeCache={at:Date.now(),text:knowledge};
   return knowledge;
 }
