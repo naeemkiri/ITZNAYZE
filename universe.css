@@ -1,0 +1,24 @@
+/* ITZKEYDE shared lightweight design system */
+:root{--bg:#090909;--panel:#101010;--panel2:#141414;--text:#f3f1ec;--muted:#a09d96;--line:#282828;--accent:#d5d0c6;--max:1120px}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:Arial,Helvetica,sans-serif;line-height:1.6}
+a{color:inherit}
+.wrap{width:min(var(--max),calc(100% - 40px))}
+.header{background:#090909;border-bottom:1px solid var(--line);backdrop-filter:none}
+.brand{letter-spacing:.16em}
+.brandmark{box-shadow:none}
+.nav a{font-size:10px}
+.btn,.iconbtn,.menu-btn{box-shadow:none;border-radius:0}
+.btn{transition:background-color .15s ease,color .15s ease,border-color .15s ease}
+.hero{background:var(--bg)}
+.hero:before,.hero:after,.hero-side:before,.orbit,.feature-panel:after{display:none!important}
+.hero h1,.hero-inner h1{letter-spacing:-.065em}
+.section{background:var(--bg)}
+.card,.panel,.world,.feature-panel,.ai-chat,.resource,.reader-panel{box-shadow:none!important;border-radius:0!important;background:#0e0e0e;border-color:var(--line)}
+.card:hover,.world:hover,.resource:hover{transform:none;box-shadow:none}
+.tag,.eyebrow,.mono,.nav a,.index{font-family:Consolas,Monaco,monospace}
+p,.section-intro{color:var(--muted)}
+input,textarea,button{border-radius:0}
+img{max-width:100%;height:auto}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+@media(max-width:620px){.wrap{width:calc(100% - 30px)}.hero{padding-top:64px}.section{padding-top:52px;padding-bottom:52px}}
