@@ -113,3 +113,12 @@ a{transition:none!important}
 input,textarea,select{border-color:#444!important;border-radius:0!important;box-shadow:none!important}
 input:focus,textarea:focus,button:focus-visible,a:focus-visible{outline:1px solid #d5d0c6!important;outline-offset:2px}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* ITZKEYDE Universe typography and shared finish */
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap');
+:root{--bg:#090909;--panel:#111111;--panel2:#151515;--text:#f3f1ec;--muted:#a09d96;--line:#292929;--accent:#e8e4db;--max:1180px}
+body{font-family:'Manrope',Arial,sans-serif}
+.mono,.eyebrow,.nav a,.tag,.index,.footer-links,.copyright{font-family:'DM Mono',monospace}
+button,input,textarea,select{font:inherit}
+::selection{background:var(--accent);color:#090909}
+:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
