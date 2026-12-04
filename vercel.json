@@ -43,7 +43,7 @@
   "redirects": [
     {
       "source": "/ai",
-      "destination": "https://breaking-the-self-ai-5qb4jf.v2.appdeploy.ai/",
+      "destination": "/",
       "permanent": true
     }
   ]
