@@ -102,7 +102,7 @@ async function api(action, payload = {}, method = "POST") {
 }
 function setSignedIn(user) {
   currentUser = user;
-  signInForm.hidden = !!user || !signUpForm.hidden;
+  signInForm.hidden = !!user;
   signUpForm.hidden = !!user || signUpForm.hidden;
   authChoices.hidden = !!user;
   signedIn.hidden = !user;
