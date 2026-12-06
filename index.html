@@ -366,7 +366,7 @@ body{font-family:Manrope,Arial,sans-serif;background:radial-gradient(ellipse at 
       chatSend.textContent = 'Thinking…';
       if (chatStatus) chatStatus.textContent = 'Connecting securely to ITZKEYDE Intelligence…';
       const controller = new AbortController();
-      const timeout = setTimeout(() => controller.abort(), 35000);
+      const timeout = setTimeout(() => controller.abort(), 50000);
       try {
         const response = await fetch('/api/intelligence', {
           method: 'POST',
