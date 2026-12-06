@@ -38,6 +38,10 @@
     {
       "source": "/founder",
       "destination": "/founder.html"
+    },
+    {
+      "source": "/storytelling",
+      "destination": "/storytelling.html"
     }
   ],
   "redirects": [
