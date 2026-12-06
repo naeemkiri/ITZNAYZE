@@ -18,6 +18,13 @@ controls.innerHTML = `
     <label>Password<input name="password" type="password" autocomplete="current-password" required minlength="8" maxlength="128" placeholder="Your password"></label>
     <button class="btn" type="submit" id="memberSignInButton">Sign in ↗</button>
   </form>
+  <form id="memberSignUp" class="member-form" hidden>
+    <label>Your name<input name="name" type="text" autocomplete="name" required maxlength="60" placeholder="Your name"></label>
+    <label>Email address<input name="email" type="email" autocomplete="email" required maxlength="254" placeholder="you@example.com"></label>
+    <label>Create password<input name="password" type="password" autocomplete="new-password" required minlength="8" maxlength="128" placeholder="At least 8 characters"></label>
+    <button class="btn" type="submit" id="memberSignUpButton">Create free account ↗</button>
+    <p class="member-muted">We’ll send a verification email before your account becomes active.</p>
+  </form>
   <div id="memberSignedIn" hidden>
     <div class="member-userline"><strong id="memberEmail"></strong><button class="save-btn" type="button" id="memberSignOut">SIGN OUT</button></div>
     <form id="memberProfile" class="member-form">
@@ -54,13 +61,19 @@ style.textContent = `
 `;
 document.head.append(style);
 
-const MEMBER_ACCESS_ENABLED = false;
 const signInForm = controls.querySelector("#memberSignIn");
+const signUpForm = controls.querySelector("#memberSignUp");
+const authChoices = controls.querySelector("#memberAuthChoices");
 const signInButton = controls.querySelector("#memberSignInButton");
-const accessNotice = document.createElement("div");
-accessNotice.className = "notice";
-accessNotice.textContent = "Member account access is temporarily closed while production email verification and account recovery are finalized. Your local reading list remains available on this device.";
-signInForm.insertAdjacentElement("afterend", accessNotice);
+const signUpButton = controls.querySelector("#memberSignUpButton");
+controls.querySelector("#memberShowSignIn").addEventListener("click", () => {
+  signInForm.hidden = false; signUpForm.hidden = true;
+  say("Sign in with your ITZKEYDE account.");
+});
+controls.querySelector("#memberShowSignUp").addEventListener("click", () => {
+  signInForm.hidden = true; signUpForm.hidden = false;
+  say("Create a free account. Email verification is required.");
+});
 const signedIn = controls.querySelector("#memberSignedIn");
 const emailLabel = controls.querySelector("#memberEmail");
 const localKey = "itzkeyde-local-saves-v1";
@@ -89,8 +102,9 @@ async function api(action, payload = {}, method = "POST") {
 }
 function setSignedIn(user) {
   currentUser = user;
-  signInForm.hidden = !MEMBER_ACCESS_ENABLED || !!user;
-  accessNotice.hidden = MEMBER_ACCESS_ENABLED || !!user;
+  signInForm.hidden = !!user || !signUpForm.hidden;
+  signUpForm.hidden = !!user || signUpForm.hidden;
+  authChoices.hidden = !!user;
   signedIn.hidden = !user;
   emailLabel.textContent = user?.email || "Signed in";
   if (user) say("Signed in. Your private member space is ready.");
@@ -179,6 +193,30 @@ signInForm.addEventListener("submit", async event => {
     await refresh();
   } catch (error) { say(error.message || "Sign-in failed."); }
   finally { signInButton.disabled = false; signInButton.textContent = "Sign in ↗"; }
+});
+signUpForm.addEventListener("submit", async event => {
+  event.preventDefault();
+  signUpButton.disabled = true;
+  signUpButton.textContent = "Creating account…";
+  say("Creating your secure account…");
+  try {
+    const values = new FormData(signUpForm);
+    const result = await auth.signUp.email({
+      name: String(values.get("name")).trim(),
+      email: String(values.get("email")).trim(),
+      password: String(values.get("password"))
+    });
+    if (result?.error) throw new Error(result.error.message || "Account creation failed. Please try again.");
+    signUpForm.reset();
+    signUpForm.hidden = true;
+    signInForm.hidden = false;
+    say("Account created. Check your inbox for the ITZKEYDE verification email, verify your address, then sign in.");
+  } catch (error) {
+    say(error.message || "Could not create your account. Please try again.");
+  } finally {
+    signUpButton.disabled = false;
+    signUpButton.textContent = "Create free account ↗";
+  }
 });
 controls.querySelector("#memberSignOut").addEventListener("click", async () => {
   try { await auth.signOut(); cloudKeys.clear(); setSignedIn(null); say("You have signed out."); }
