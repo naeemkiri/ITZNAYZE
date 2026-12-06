@@ -90,16 +90,16 @@ module.exports = async function handler(req,res){
     if(!normalized.length||normalized[normalized.length-1].role!=='user')return send(res,400,{error:'Please send a new question to continue.'});
     const geminiMessages=normalized.map(item=>({role:item.role,parts:[{text:item.content}]}));
     const requestBody={systemInstruction:{parts:[{text:systemMessage}]},contents:geminiMessages,generationConfig:{maxOutputTokens:900,temperature:0.7}};
-    const models=[process.env.GEMINI_MODEL||'gemini-3.8-flash',process.env.GEMINI_FALLBACK_MODEL||'gemini-3.5-flash-lite'];
+    const models=[process.env.GEMINI_MODEL||'gemini-3.5-flash-lite',process.env.GEMINI_FALLBACK_MODEL||'gemini-3.8-flash'];
     let result=null, upstream=null, lastErrorCode='unknown';
     for(const model of [...new Set(models)]){
-      for(let attempt=0;attempt<2;attempt++){
+      for(let attempt=0;attempt<(model===models[0]?2:1);attempt++){
         try{
           upstream=await fetch('https://generativelanguage.googleapis.com/v1beta/models/'+encodeURIComponent(model)+':generateContent',{
             method:'POST',
             headers:{'x-goog-api-key':key,'Content-Type':'application/json'},
             body:JSON.stringify(requestBody),
-            signal:AbortSignal.timeout(25000)
+            signal:AbortSignal.timeout(12000)
           });
           result=await upstream.json().catch(()=>({}));
           if(upstream.ok)break;
