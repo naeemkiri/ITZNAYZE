@@ -23,6 +23,7 @@ const SITE_PAGES = [
   ['ITZKEYDE homepage','https://itzkeyde.vercel.app/'],
   ['Founder','https://itzkeyde.vercel.app/founder'],
   ['Storytelling','https://itzkeyde.vercel.app/storytelling'],
+  ['Breaking the Self seven-volume series','https://itzkeyde.vercel.app/series'],
   ['THE DOT MYSTERY','https://thedotmystery.vercel.app/'],
   ['NEURAL WIRE','https://itzkeyde.vercel.app/neural-wire'],
   ['NZKICKS','https://itzkeyde.vercel.app/nzkicks']
