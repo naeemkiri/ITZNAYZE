@@ -42,6 +42,10 @@
     {
       "source": "/storytelling",
       "destination": "/storytelling.html"
+    },
+    {
+      "source": "/series",
+      "destination": "/series.html"
     }
   ],
   "redirects": [
