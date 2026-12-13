@@ -51,7 +51,14 @@ module.exports = async function handler(req, res) {
     });
     const result = await upstream.json();
     if (!upstream.ok) {
-      console.error("OpenAI request failed:", result && result.error && result.error.type || upstream.status);
+      const apiError = result && result.error || {};
+      console.error("OpenAI request failed:", apiError.code || apiError.type || upstream.status);
+      if (apiError.code === "insufficient_quota" || apiError.type === "insufficient_quota") {
+        return res.status(503).json({ error: "ITZKEYDE AI is temporarily unavailable because its AI service has reached its usage or billing limit. The site owner needs to update the API billing or usage limit, then try again." });
+      }
+      if (apiError.code === "rate_limit_exceeded" || apiError.type === "rate_limit_exceeded") {
+        return res.status(503).json({ error: "ITZKEYDE AI is receiving too many requests right now. Please wait a moment and try again." });
+      }
       return res.status(502).json({ error: "ITZKEYDE AI could not complete that request. Please try again shortly." });
     }
     const reply = (result.output || [])
