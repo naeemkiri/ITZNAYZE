@@ -24,52 +24,65 @@ module.exports = async function handler(req, res) {
     res.setHeader("Allow", "POST");
     return res.status(405).json({ error: "Method not allowed." });
   }
-  const key = process.env.OPENAI_API_KEY;
+
+  const key = process.env.OPENROUTER_API_KEY;
   if (!key) {
-    return res.status(503).json({ error: "ITZKEYDE AI is designed and ready, but its secure AI connection still needs to be activated." });
+    return res.status(503).json({ error: "ITZKEYDE AI is not connected yet. The site owner needs to add an OpenRouter API key to activate it." });
   }
+
   try {
     const incoming = Array.isArray(req.body && req.body.messages) ? req.body.messages : [];
     const messages = incoming.slice(-12).filter(m =>
       m && ["user", "assistant"].includes(m.role) &&
       typeof m.content === "string" && m.content.length <= 4000
     );
+
     if (!messages.length || messages[messages.length - 1].role !== "user") {
       return res.status(400).json({ error: "Please enter a message." });
     }
-    const upstream = await fetch("https://api.openai.com/v1/responses", {
+
+    const upstream = await fetch("https://openrouter.ai/api/v1/chat/completions", {
       method: "POST",
       headers: {
         "Authorization": "Bearer " + key,
-        "Content-Type": "application/json"
+        "Content-Type": "application/json",
+        "HTTP-Referer": "https://itzkeyde.vercel.app",
+        "X-Title": "ITZKEYDE AI"
       },
       body: JSON.stringify({
-        model: process.env.OPENAI_MODEL || "gpt-4.1-mini",
-        instructions: SYSTEM_PROMPT,
-        input: messages.map(m => ({ role: m.role, content: [{ type: "input_text", text: m.content }] })),
-        max_output_tokens: 700
+        model: process.env.OPENROUTER_MODEL || "openrouter/free",
+        messages: [
+          { role: "system", content: SYSTEM_PROMPT },
+          ...messages
+        ],
+        max_tokens: 700
       })
     });
+
     const result = await upstream.json();
     if (!upstream.ok) {
       const apiError = result && result.error || {};
-      console.error("OpenAI request failed:", apiError.code || apiError.type || upstream.status);
-      if (apiError.code === "insufficient_quota" || apiError.type === "insufficient_quota") {
-        return res.status(503).json({ error: "ITZKEYDE AI is temporarily unavailable because its AI service has reached its usage or billing limit. The site owner needs to update the API billing or usage limit, then try again." });
+      console.error("OpenRouter request failed:", apiError.code || apiError.message || upstream.status);
+      if (upstream.status === 401 || upstream.status === 403) {
+        return res.status(503).json({ error: "ITZKEYDE AI could not authenticate with OpenRouter. The site owner needs to check the API key." });
       }
-      if (apiError.code === "rate_limit_exceeded" || apiError.type === "rate_limit_exceeded") {
-        return res.status(503).json({ error: "ITZKEYDE AI is receiving too many requests right now. Please wait a moment and try again." });
+      if (upstream.status === 402) {
+        return res.status(503).json({ error: "ITZKEYDE AI has reached the available OpenRouter credit or provider limit. Please check the OpenRouter account." });
+      }
+      if (upstream.status === 429) {
+        return res.status(503).json({ error: "ITZKEYDE AI is receiving too many requests or the selected free model is busy. Please try again shortly." });
       }
       return res.status(502).json({ error: "ITZKEYDE AI could not complete that request. Please try again shortly." });
     }
-    const reply = (result.output || [])
-      .flatMap(item => item.content || [])
-      .filter(item => item.type === "output_text")
-      .map(item => item.text)
-      .join("\n")
-      .trim();
-    if (!reply) return res.status(502).json({ error: "ITZKEYDE AI returned an empty response. Please try again." });
-    return res.status(200).json({ reply });
+
+    const reply = result && result.choices && result.choices[0] &&
+      result.choices[0].message && result.choices[0].message.content;
+
+    if (typeof reply !== "string" || !reply.trim()) {
+      return res.status(502).json({ error: "ITZKEYDE AI returned an empty response. Please try again." });
+    }
+
+    return res.status(200).json({ reply: reply.trim() });
   } catch (error) {
     console.error("ITZKEYDE AI route error:", error && error.message || "unknown");
     return res.status(500).json({ error: "Something went wrong. Please try again." });
