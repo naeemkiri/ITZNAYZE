@@ -24,9 +24,9 @@ module.exports = async function handler(req, res) {
     return res.status(405).json({ error: "Method not allowed." });
   }
 
-  const key = process.env.OPENROUTER_API_KEY;
+  const key = process.env.OPENAI_API_KEY;
   if (!key) {
-    return res.status(503).json({ error: "Chat is not connected yet. The site owner needs to add an OpenRouter API key to activate the conversation." });
+    return res.status(503).json({ error: "Chat is not connected. The site owner needs to add OPENAI_API_KEY in the production environment." });
   }
 
   try {
@@ -40,16 +40,14 @@ module.exports = async function handler(req, res) {
       return res.status(400).json({ error: "Please enter a message." });
     }
 
-    const upstream = await fetch("https://openrouter.ai/api/v1/chat/completions", {
+    const upstream = await fetch("https://api.openai.com/v1/chat/completions", {
       method: "POST",
       headers: {
         "Authorization": "Bearer " + key,
-        "Content-Type": "application/json",
-        "HTTP-Referer": "https://itzkeyde.vercel.app",
-        "X-Title": "ITZKEYDE Chat"
+        "Content-Type": "application/json"
       },
       body: JSON.stringify({
-        model: process.env.OPENROUTER_MODEL || "openrouter/free",
+        model: process.env.OPENAI_MODEL || "gpt-4o-mini",
         messages: [
           { role: "system", content: SYSTEM_PROMPT },
           ...messages
@@ -61,15 +59,12 @@ module.exports = async function handler(req, res) {
     const result = await upstream.json();
     if (!upstream.ok) {
       const apiError = result && result.error || {};
-      console.error("OpenRouter request failed:", apiError.code || apiError.message || upstream.status);
+      console.error("OpenAI request failed:", apiError.code || apiError.type || upstream.status);
       if (upstream.status === 401 || upstream.status === 403) {
-        return res.status(503).json({ error: "Chat could not authenticate with OpenRouter. The site owner needs to check the API key." });
-      }
-      if (upstream.status === 402) {
-        return res.status(503).json({ error: "Chat has reached the available OpenRouter credit or provider limit. Please try again later." });
+        return res.status(503).json({ error: "Chat could not authenticate. The site owner needs to check the OpenAI API key and project access." });
       }
       if (upstream.status === 429) {
-        return res.status(503).json({ error: "Chat is receiving too many requests or the selected free model is busy. Please try again shortly." });
+        return res.status(503).json({ error: "Chat has reached an API rate or usage limit. Please try again later." });
       }
       return res.status(502).json({ error: "Chat could not complete that request. Please try again shortly." });
     }
